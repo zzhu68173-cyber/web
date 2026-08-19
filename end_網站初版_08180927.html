@@ -1,0 +1,1087 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公益程式團隊 | 科技賦能・永續教育</title>
+  
+  <!-- Google Fonts: Noto Sans TC & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+
+  <style>
+    /* ============================================================
+       CSS 變數系統（現代永續風 Modern Eco-Chic 配色）
+       ============================================================ */
+    :root {
+      --bg-mist: #E8F2F7;          /* 晨霧水藍 */
+      --bg-white: #FFFFFF;         /* 純白 */
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --primary-navy: #1B3B5A;     /* 深邃海軍藍 */
+      --navy-light: #2A537D;
+      --accent-sand: #E2A36B;      /* 柔和暖沙金 */
+      --sand-light: #FFF5EC;
+      --text-main: #1D2D3D;
+      --text-muted: #5C6F84;
+      --border-subtle: rgba(27, 59, 90, 0.08);
+      --shadow-sm: 0 4px 16px rgba(27, 59, 90, 0.04);
+      --shadow-md: 0 10px 30px rgba(27, 59, 90, 0.08);
+      --shadow-lg: 0 20px 45px rgba(27, 59, 90, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 32px;
+      --radius-capsule: 9999px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+
+    /* 容器設定 */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+
+    /* ============================================================
+       導覽列（Sticky Navbar）
+       ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+      text-decoration: none;
+    }
+
+
+    .brand-logo i {
+      color: var(--accent-sand);
+    }
+
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 32px;
+    }
+
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      position: relative;
+      padding: 6px 0;
+    }
+
+
+    .nav-link:hover {
+      color: var(--primary-navy);
+    }
+
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-sand);
+      transition: var(--transition);
+    }
+
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+
+    .nav-cta {
+      background-color: var(--primary-navy);
+      color: var(--bg-white);
+      padding: 10px 22px;
+      border-radius: var(--radius-capsule);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+
+    .nav-cta:hover {
+      background-color: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(27, 59, 90, 0.2);
+    }
+
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--primary-navy);
+    }
+
+
+    /* ============================================================
+       公用組件：標籤、按鈕與圖片佔位
+       ============================================================ */
+    .capsule-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--sand-light);
+      color: #B56F35;
+      padding: 6px 16px;
+      border-radius: var(--radius-capsule);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+
+    .img-placeholder {
+      width: 100%;
+      background: linear-gradient(135deg, #e3edf4 0%, #d5e5f0 100%);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-light);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(27, 59, 90, 0.05);
+    }
+
+
+    .img-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(27, 59, 90, 0.1) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+
+    .img-placeholder-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 24px;
+    }
+
+
+    .img-placeholder-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+      color: var(--primary-navy);
+    }
+
+
+    /* ============================================================
+       區塊一：團隊介紹（Hero & About）
+       ============================================================ */
+    .hero-section {
+      background: linear-gradient(180deg, var(--bg-mist) 0%, var(--bg-white) 100%);
+      padding: 60px 0 100px;
+      position: relative;
+      border-bottom-right-radius: 64px;
+    }
+
+
+    .hero-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+
+    .hero-main-banner {
+      width: 100%;
+      height: 440px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+
+    .hero-floating-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      width: 90%;
+      max-width: 960px;
+      margin-top: -90px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+
+    .hero-floating-card h1 {
+      font-size: 2.2rem;
+      color: var(--primary-navy);
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+
+    .hero-floating-card p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+
+    .sdgs-box {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+
+    .sdgs-info {
+      text-align: left;
+    }
+
+
+    .sdgs-info h4 {
+      color: var(--primary-navy);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+
+    .sdgs-info p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+
+    .sdgs-badges {
+      display: flex;
+      gap: 12px;
+    }
+
+
+    .sdg-chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--bg-white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+
+    .sdg-4 { background-color: #C5192D; }
+    .sdg-10 { background-color: #DD1367; }
+
+
+    /* ============================================================
+       區塊二：團隊作為（Projects & Impact）
+       ============================================================ */
+    .section-projects {
+      padding: 100px 0;
+      background-color: var(--bg-white);
+    }
+
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 28px;
+    }
+
+
+    .project-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(226, 163, 107, 0.3);
+    }
+
+
+    .project-img {
+      height: 220px;
+      border-radius: 0;
+    }
+
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+
+    .project-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+
+    .project-body h3 {
+      font-size: 1.3rem;
+      color: var(--primary-navy);
+      margin: 10px 0;
+      font-weight: 700;
+    }
+
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+
+
+    /* ============================================================
+       區塊三：比賽得獎（Awards）
+       ============================================================ */
+    .section-awards {
+      padding: 100px 0;
+      background-color: var(--bg-mist);
+      border-top-left-radius: 64px;
+      border-bottom-right-radius: 64px;
+      position: relative;
+    }
+
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+
+    .award-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+
+    .award-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+
+    .award-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+
+    .award-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background-color: var(--sand-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-sand);
+    }
+
+
+    .award-year {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+
+    .award-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary-navy);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+
+    .award-card h4 {
+      font-size: 0.95rem;
+      color: var(--accent-sand);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+
+    .award-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+
+    /* ============================================================
+       區塊四：合作夥伴（Partners）- 升級自適應網格畫廊
+       ============================================================ */
+    .section-partners {
+      padding: 100px 0;
+      background-color: var(--bg-white);
+      text-align: center;
+    }
+
+
+    /* 
+      使用 auto-fill 彬性網格：
+      卡片最小寬度 210px，在大螢幕會自然排成 4~5 個，小螢幕自適應換行
+    */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+
+    .partner-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+
+    .partner-card:hover {
+      border-color: var(--accent-sand);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+
+    /* 合作夥伴頭像/Logo 佔位造型 */
+    .partner-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background-color: var(--bg-mist);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-navy);
+      margin-bottom: 14px;
+      border: 2px solid rgba(27, 59, 90, 0.05);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+
+    /* 若為真實圖片時的樣式 */
+    .partner-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+    .partner-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+
+    .partner-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      background-color: var(--sand-light);
+      color: #B56F35;
+      border-radius: var(--radius-capsule);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+
+    .partner-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: auto;
+    }
+
+
+    /* ============================================================
+       頁尾（Footer）
+       ============================================================ */
+    .site-footer {
+      background-color: var(--primary-navy);
+      color: var(--bg-white);
+      padding: 48px 0 32px;
+    }
+
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 32px;
+      margin-bottom: 24px;
+    }
+
+
+    .footer-brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+
+    .footer-brand i {
+      color: var(--accent-sand);
+    }
+
+
+    .footer-copy {
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+
+    /* ============================================================
+       響應式設計（RWD Media Queries）
+       ============================================================ */
+    @media (max-width: 992px) {
+      .col-4, .col-6 { grid-column: span 6; }
+      .awards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+
+    @media (max-width: 768px) {
+      .nav-menu, .nav-cta { display: none; }
+      .mobile-menu-btn { display: block; }
+      
+      .hero-floating-card {
+        padding: 28px 20px;
+        margin-top: -40px;
+        width: 100%;
+      }
+      
+      .hero-floating-card h1 { font-size: 1.6rem; }
+      .section-title { font-size: 1.8rem; }
+      
+      .col-4, .col-6 { grid-column: span 12; }
+      .awards-grid { grid-template-columns: 1fr; }
+
+
+      /* 手機上一排顯示 2 個卡片 */
+      .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+
+      .partner-card {
+        padding: 16px 12px;
+      }
+
+
+      .partner-avatar {
+        width: 60px;
+        height: 60px;
+      }
+
+
+      .partner-name {
+        font-size: 0.95rem;
+      }
+
+
+      .partner-desc {
+        font-size: 0.78rem;
+      }
+
+
+      .sdgs-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+
+      .footer-content {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+
+
+    @media (max-width: 480px) {
+      /* 極窄小手機上一排顯示 1 個卡片 */
+      .partners-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- ==================== 頂部快速導覽列 ==================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <i data-lucide="code-2"></i>
+        <span>CodeForGood 程式公益</span>
+      </a>
+
+
+      <ul class="nav-menu">
+        <li><a href="#about" class="nav-link">團隊介紹</a></li>
+        <li><a href="#projects" class="nav-link">團隊作為</a></li>
+        <li><a href="#awards" class="nav-link">比賽得獎</a></li>
+        <li><a href="#partners" class="nav-link">合作夥伴</a></li>
+      </ul>
+
+
+      <a href="#projects" class="nav-cta">探索專案</a>
+
+
+      <button class="mobile-menu-btn" aria-label="切換選單">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ==================== 區塊一：團隊介紹 (Hero & About) ==================== -->
+  <section id="about" class="hero-section">
+    <div class="container hero-wrapper">
+      
+      <!-- 主視覺說明圖 -->
+      <div class="img-placeholder hero-main-banner">
+        <div class="img-placeholder-content">
+          <i data-lucide="sparkles" style="width: 48px; height: 48px; stroke-width: 1.5;"></i>
+          <p class="img-placeholder-text">【主視覺說明圖預留位：可替換為團隊教學或專案情境大圖】</p>
+        </div>
+      </div>
+
+
+      <!-- 懸浮毛玻璃卡片 -->
+      <div class="hero-floating-card">
+        <div class="capsule-badge">
+          <i data-lucide="globe"></i> Tech For Good
+        </div>
+        <h1>用一行行溫暖的程式碼，<br>搭起每位孩子探索未來的數位橋樑</h1>
+        <p>
+          我們是一群深信「科技能改變教育機會」的青年開發者與教育志工。透過開源平台、趣味化課程與跨校協作，致力於縮短數位落差，讓程式教育像陽光一樣平權普及。
+        </p>
+
+
+        <!-- SDGs 圖表專區 -->
+        <div class="sdgs-box">
+          <div class="sdgs-info">
+            <h4><i data-lucide="target" style="color: var(--accent-sand);"></i> 永續發展目標實踐</h4>
+            <p>我們的行動呼應聯合國永續發展指標，專注於推動具包容性與平等的高品質教育。</p>
+          </div>
+          <div class="sdgs-badges">
+            <div class="sdg-chip sdg-4">
+              <i data-lucide="book-open" style="width: 16px; height: 16px;"></i> SDG 4 優質教育
+            </div>
+            <div class="sdg-chip sdg-10">
+              <i data-lucide="users" style="width: 16px; height: 16px;"></i> SDG 10 減少不平等
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+
+
+    </div>
+  </section>
+
+
+  <!-- ==================== 區塊二：團隊作為 (Our Impact & Projects) ==================== -->
+  <section id="projects" class="section-projects">
+    <div class="container" style="text-align: center;">
+      <div class="capsule-badge">
+        <i data-lucide="layers"></i> OUR ACTIONS
+      </div>
+      <h2 class="section-title">團隊作為與多元專案</h2>
+      <p class="section-subtitle">從自研平台到深入社區的程式工作坊，我們用實踐累積長遠的社會影響力。</p>
+
+
+      <div class="projects-grid">
+
+
+        <!-- 專案 1 -->
+        <div class="project-card col-6">
+          <div class="img-placeholder project-img">
+            <img src="images/平台.png" alt="程式小志工培訓計畫營隊照片" />
+          </div>
+          <div class="project-body" style="text-align: left;">
+            <div class="capsule-badge" style="width: fit-content;">數位學習平台</div>
+            <h3>瘋節慶程式平台</h3>
+            <p>結合台灣在地傳統節慶主題與積木式程式學習，讓中小學生在遊戲與文化探索中，自然習得運算思維與基礎邏輯。</p>
+          </div>
+        </div>
+
+
+        <!-- 專案 2 -->
+        <div class="project-card col-6">
+          <div class="img-placeholder project-img">
+            <img src="images/營隊1.png" alt="程式小志工培訓計畫營隊照片" />
+          </div>
+          <div class="project-body" style="text-align: left;">
+            <div class="capsule-badge" style="width: fit-content;">人才培育</div>
+            <h3>程式小志工培訓計畫</h3>
+            <p>招募大專院校與高中資訊志工，培訓其掌握兒少教學與專案引導技巧，進一步帶領學弟妹完成第一個數位創作。</p>
+          </div>
+        </div>
+
+
+        <!-- 專案 3 -->
+        <div class="project-card col-4">
+          <div class="img-placeholder project-img">
+            <img src="images/偏鄉.png" alt="程式小志工培訓計畫營隊照片" />
+          </div>
+          <div class="project-body" style="text-align: left;">
+            <div class="capsule-badge" style="width: fit-content;">實體工作坊</div>
+            <h3>偏鄉公益程式行動</h3>
+            <p>攜帶行動硬體設備走訪偏遠校區，辦理免收費的週末假日科技啟蒙營隊。</p>
+          </div>
+        </div>
+
+
+        <!-- 專案 4 -->
+        <div class="project-card col-4">
+          <div class="img-placeholder project-img">
+            <img src="images/作品.png" alt="程式小志工培訓計畫營隊照片" />
+          </div>
+          <div class="project-body" style="text-align: left;">
+            <div class="capsule-badge" style="width: fit-content;">成果展示</div>
+            <h3>多元的原創數位作品</h3>
+            <p>學員自主發想並完成的互動遊戲、環保計算機與長輩日常輔助小工具等專題。</p>
+          </div>
+        </div>
+
+
+        <!-- 專案 5 -->
+        <div class="project-card col-4">
+          <div class="img-placeholder project-img">
+            <img src="images/教案.png" alt="程式小志工培訓計畫營隊照片" />
+          </div>
+          <div class="project-body" style="text-align: left;">
+            <div class="capsule-badge" style="width: fit-content;">共創教案</div>
+            <h3>學生合作設計開源教案</h3>
+            <p>與高年級學生合作共創適合低年級學生的引導教案，全數開源回饋教育社群。</p>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 區塊三：比賽得獎 (Awards) ==================== -->
+  <section id="awards" class="section-awards">
+    <div class="container" style="text-align: center;">
+      <div class="capsule-badge">
+        <i data-lucide="award"></i> RECOGNITION
+      </div>
+      <h2 class="section-title">榮譽與競賽成就</h2>
+      <p class="section-subtitle">每一次的肯定，都是我們持續深耕公益教育的堅實動力。</p>
+
+
+      <div class="awards-grid">
+
+
+        <div class="award-card" style="text-align: left;">
+          <div class="award-header">
+            <div class="award-icon-box">
+              <i data-lucide="trophy"></i>
+            </div>
+            <span class="award-year">2025</span>
+          </div>
+          <h3>全國青年社會創新黑客松</h3>
+          <h4>數位包容組・特優首獎</h4>
+          <p>以「瘋節慶程式平台」在數位平權與文化融入上的突出成效榮獲評審一致肯定。</p>
+        </div>
+
+
+        <div class="award-card" style="text-align: left;">
+          <div class="award-header">
+            <div class="award-icon-box">
+              <i data-lucide="medal"></i>
+            </div>
+            <span class="award-year">2024</span>
+          </div>
+          <h3>教育部青年志工團隊競賽</h3>
+          <h4>教育輔導類・績優團隊</h4>
+          <p>表彰團隊於多所偏遠小學持續推動程式小志工下鄉教育計畫之深度貢獻。</p>
+        </div>
+
+
+        <div class="award-card" style="text-align: left;">
+          <div class="award-header">
+            <div class="award-icon-box">
+              <i data-lucide="award"></i>
+            </div>
+            <span class="award-year">2023</span>
+          </div>
+          <h3>開源教育貢獻獎</h3>
+          <h4>最佳開放教案設計獎</h4>
+          <p>團隊開源之「學生協同教案系統」達成全台超過 50 所中小學教師免費下載引用。</p>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       區塊四：合作夥伴（Partners）
+       說明：本區塊支援大量夥伴展示。大螢幕自動排成 4~5 欄，手機自動轉為 1~2 欄。
+       ============================================================ -->
+  <section id="partners" class="section-partners">
+    <div class="container">
+      <div class="capsule-badge">
+        <i data-lucide="network"></i> ECOSYSTEM
+      </div>
+      <h2 class="section-title">攜手共創的合作夥伴</h2>
+      <p class="section-subtitle">感謝一路相伴的教育機構、企業夥伴與指導師長，共築更完善的教育生態。</p>
+
+
+      <div class="partners-grid">
+
+
+        <!-- ▼▼▼【複製此區塊可新增一個合作夥伴】開始 ▼▼▼ -->
+        <div class="partner-card">
+          <!-- 
+            【圖片替換提示】：
+            若要使用自訂圖片或照片，請將下方 <div class="partner-avatar">...</div> 換成：
+            <div class="partner-avatar"><img src="隊徽.png" alt="夥伴名稱"></div>
+          -->
+          <div class="partner-avatar">
+            <i data-lucide="building-2"></i>
+          </div>
+          <div class="partner-name">未來教育文教基金會</div>
+          <span class="partner-badge">專案贊助單位</span>
+          <p class="partner-desc">提供下鄉工作坊硬體設備與年度專案運作補助。</p>
+        </div>
+        <!-- ▲▲▲【複製此區塊可新增一個合作夥伴】結束 ▲▲▲ -->
+
+
+        <!-- 合作夥伴 2 -->
+        <div class="partner-card">
+          <div class="partner-avatar">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <div class="partner-name">國立科技大學資訊所</div>
+          <span class="partner-badge">學術顧問夥伴</span>
+          <p class="partner-desc">指導團隊演算法設計與技術架構優化評估。</p>
+        </div>
+
+
+        <!-- 合作夥伴 3 -->
+        <div class="partner-card">
+          <div class="partner-avatar">
+            <i data-lucide="school"></i>
+          </div>
+          <div class="partner-name">偏鄉教育共好聯盟</div>
+          <span class="partner-badge">教學實踐學校</span>
+          <p class="partner-desc">共同於 8 所鄉村小學落實資訊課後輔導計畫。</p>
+        </div>
+
+
+        <!-- 合作夥伴 4 -->
+        <div class="partner-card">
+          <div class="partner-avatar">
+            <i data-lucide="cpu"></i>
+          </div>
+          <div class="partner-name">永續開源軟體基金會</div>
+          <span class="partner-badge">開源技術社群</span>
+          <p class="partner-desc">協助教案代碼審查與開源授權法律諮詢。</p>
+        </div>
+
+
+        <!-- 合作夥伴 5 -->
+        <div class="partner-card">
+          <div class="partner-avatar">
+            <i data-lucide="user-check"></i>
+          </div>
+          <div class="partner-name">陳教授 研究團隊</div>
+          <span class="partner-badge">教育顧問指導</span>
+          <p class="partner-desc">提供幼兒與青少年認知發展之教材設計建議。</p>
+        </div>
+
+
+        <!-- 合作夥伴 6 -->
+        <div class="partner-card">
+          <div class="partner-avatar">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div class="partner-name">地方青年培力工作站</div>
+          <span class="partner-badge">地方創生協作</span>
+          <p class="partner-desc">串聯在地社區資源，共同推動在地化節慶程式設計。</p>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 頁尾 (Footer) ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <i data-lucide="code-2"></i>
+          <span>CodeForGood 程式公益團隊</span>
+        </div>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">
+          用開源與教育的力量，連結每一份數位潛能。
+        </p>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 CodeForGood. All rights reserved. 響應式永續設計範本。
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- 初始化 Lucide 線稿圖標 -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
